@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker - Homepage</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+
+    
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> -->
+    <style>
+        body {
+    background-image: url("{{ url_for('static', filename='images/background.jpeg') }}");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+        
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1 style="width: 100%;">Fitness Tracker</h1>
+    </header>
+    
+    {% include 'partials/navbar.html' %}
+    <!-- Main Content -->
+    <div class="container">
+        <div class="welcome-message">
+            <p>Welcome back, {{ session['user_id'] }}!</p>
+            <p>Let's track your fitness progress today!</p>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard">
+            <div class="card">
+                <h3>Your Profile</h3>
+                <p>View and update your personal information.</p>
+                <a href="/profile">Go to Profile</a>
+            </div>
+
+            <div class="card">
+                <h3>Fitness Goals</h3>
+                <p>Track and set your fitness goals.</p>
+                <a href="/goals">View Goals</a>
+            </div>
+
+            <div class="card">
+                <h3>Activity Log</h3>
+                <p>Check your daily activities and progress.</p>
+                <a href="/logs">View Activity</a>
+            </div>
+        </div>
+
+        <!-- Log Out Button -->
+        
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Fitness Tracker &copy; 2025</p>
+    </footer>
+
+</body>
+</html>
